@@ -1,0 +1,21 @@
+{
+  "name": "video-thumbnail",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./strapi-admin": {
+      "source": "./admin/src/index.js",
+      "import": "./admin/src/index.js"
+    },
+    "./strapi-server": {
+      "require": "./server/index.js",
+      "default": "./server/index.js"
+    }
+  },
+  "strapi": {
+    "name": "video-thumbnail",
+    "displayName": "Video thumbnails",
+    "description": "Automatically generate thumbnails for uploaded videos.",
+    "kind": "plugin"
+  }
+}
