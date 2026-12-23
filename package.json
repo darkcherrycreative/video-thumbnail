@@ -1,13 +1,53 @@
 {
-  "name": "video-thumbnail",
+  "name": "@darkcherrycreativeltd/strapi-plugin-video-thumbnail",
   "version": "1.0.0",
-  "private": true,
+  "description": "A Strapi 5 plugin that automatically generates thumbnails for uploaded videos.",
+  "keywords": [
+    "strapi",
+    "strapi-plugin",
+    "strapi5",
+    "video",
+    "thumbnail",
+    "ffmpeg"
+  ],
+  "author": "Dark Cherry Creative",
+  "homepage": "https://github.com/darkcherrycreative/video-thumbnail",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/darkcherrycreative/video-thumbnail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/darkcherrycreative/video-thumbnail/issues"
+  },
+  "main": "./server/index.js",
+  "files": [
+    "admin",
+    "server",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "peerDependencies": {
+    "@strapi/strapi": "^5.0.0",
+    "react": "^18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "exports": {
     "./strapi-admin": {
       "source": "./admin/src/index.js",
-      "import": "./admin/src/index.js"
+      "import": "./admin/src/index.js",
+      "default": "./admin/src/index.js"
     },
     "./strapi-server": {
+      "source": "./server/index.js",
       "require": "./server/index.js",
       "default": "./server/index.js"
     }
@@ -17,5 +57,6 @@
     "displayName": "Video thumbnails",
     "description": "Automatically generate thumbnails for uploaded videos.",
     "kind": "plugin"
-  }
+  },
+  "license": "ISC"
 }
